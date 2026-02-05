@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justin Dykhouse - AI-friendly 3D & VFX Artist</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><a href="index.html">JUSTIN DYKHOUSE</a></h1>
+            <div class="work-dropdown">
+                <button class="work-dropdown-toggle active">Work</button>
+                <div class="work-dropdown-menu" id="workDropdown">
+                    <a href="#stills" class="active">Stills</a>
+                    <a href="pages/motion.html">Motion</a>
+                    <a href="pages/interactive.html">Interactive Installation</a>
+                    <a href="pages/apps.html">Apps</a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <a href="pages/showreel.html">Showreel</a>
+            <a href="pages/cv.html">CV</a>
+            <a href="pages/about.html">About</a>
+            <p class="tagline-nav">AI-friendly 3D / visual effects artist</p>
+        </nav>
+    </header>
+
+    <main id="stills">
+        <section class="gallery">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/placeholder-1.jpg" alt="Still image 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/placeholder-2.jpg" alt="Still image 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/placeholder-3.jpg" alt="Still image 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/placeholder-4.jpg" alt="Still image 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/placeholder-5.jpg" alt="Still image 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/placeholder-6.jpg" alt="Still image 6">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Justin Dykhouse. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Work dropdown functionality
+        const workToggle = document.querySelector('.work-dropdown-toggle');
+        const workMenu = document.getElementById('workDropdown');
+
+        workToggle.addEventListener('click', () => {
+            workMenu.classList.toggle('active');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const workDropdown = document.querySelector('.work-dropdown');
+            if (!workDropdown.contains(e.target)) {
+                workMenu.classList.remove('active');
+            }
+        });
+
+        // Close dropdown when a link is clicked
+        document.querySelectorAll('.work-dropdown-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                workMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

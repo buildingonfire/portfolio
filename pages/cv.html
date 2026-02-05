@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Justin Dykhouse</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .cv-content {
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .cv-section {
+            margin-bottom: 50px;
+        }
+
+        .cv-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .cv-item {
+            margin-bottom: 25px;
+        }
+
+        .cv-item-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .cv-item-meta {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .cv-item-description {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><a href="../index.html">JUSTIN DYKHOUSE</a></h1>
+            <div class="work-dropdown">
+                <button class="work-dropdown-toggle">Work</button>
+                <div class="work-dropdown-menu" id="workDropdown">
+                    <a href="../index.html">Stills</a>
+                    <a href="motion.html">Motion</a>
+                    <a href="interactive.html">Interactive Installation</a>
+                    <a href="apps.html">Apps</a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <a href="showreel.html">Showreel</a>
+            <a href="cv.html" class="active">CV</a>
+            <a href="about.html">About</a>
+            <p class="tagline-nav">AI-based 3D / visual effects artist</p>
+        </nav>
+    </header>
+
+    <main>
+        <section class="cv-content">
+            <h2 class="section-title">CV</h2>
+
+            <div class="cv-section">
+                <h3>Experience</h3>
+                <div class="cv-item">
+                    <div class="cv-item-title">Senior 3D Artist</div>
+                    <div class="cv-item-meta">Company Name — 2022 - Present</div>
+                    <div class="cv-item-description">Description of your role and accomplishments.</div>
+                </div>
+                <div class="cv-item">
+                    <div class="cv-item-title">3D Visual Effects Artist</div>
+                    <div class="cv-item-meta">Previous Company — 2020 - 2022</div>
+                    <div class="cv-item-description">Description of your role and accomplishments.</div>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <h3>Education</h3>
+                <div class="cv-item">
+                    <div class="cv-item-title">Degree Name</div>
+                    <div class="cv-item-meta">Institution — Year</div>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <h3>Skills</h3>
+                <div class="cv-item">
+                    <div class="cv-item-description">AI Tools, 3D Rendering, Visual Effects, Motion Graphics, and more.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Justin Dykhouse. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const workToggle = document.querySelector('.work-dropdown-toggle');
+        const workMenu = document.getElementById('workDropdown');
+
+        workToggle.addEventListener('click', () => {
+            workMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            const workDropdown = document.querySelector('.work-dropdown');
+            if (!workDropdown.contains(e.target)) {
+                workMenu.classList.remove('active');
+            }
+        });
+
+        document.querySelectorAll('.work-dropdown-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                workMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

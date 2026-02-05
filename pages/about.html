@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Justin Dykhouse</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .about-content {
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .about-section {
+            margin-bottom: 50px;
+        }
+
+        .about-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .about-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .links-list {
+            list-style: none;
+        }
+
+        .links-list li {
+            margin-bottom: 15px;
+        }
+
+        .links-list a {
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .links-list a:hover {
+            color: var(--accent-cyan);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><a href="../index.html">JUSTIN DYKHOUSE</a></h1>
+            <div class="work-dropdown">
+                <button class="work-dropdown-toggle">Work</button>
+                <div class="work-dropdown-menu" id="workDropdown">
+                    <a href="../index.html">Stills</a>
+                    <a href="motion.html">Motion</a>
+                    <a href="interactive.html">Interactive Installation</a>
+                    <a href="apps.html">Apps</a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <a href="showreel.html">Showreel</a>
+            <a href="cv.html">CV</a>
+            <a href="about.html" class="active">About</a>
+            <p class="tagline-nav">AI-based 3D / visual effects artist</p>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-content">
+            <h2 class="section-title">About</h2>
+
+            <div class="about-section">
+                <h3>Bio</h3>
+                <p class="about-text">
+                    Justin Dykhouse is an AI-based 3D artist and visual effects specialist.
+                    His work combines cutting-edge AI tools with traditional 3D techniques
+                    to create stunning visuals for commercial, editorial, and interactive projects.
+                </p>
+                <p class="about-text">
+                    Specializing in generative 3D renders, motion graphics, and interactive installations,
+                    Justin explores the intersection of technology and creative expression.
+                </p>
+            </div>
+
+            <div class="about-section">
+                <h3>Links</h3>
+                <ul class="links-list">
+                    <li><a href="https://www.artstation.com" target="_blank">ArtStation</a></li>
+                    <li><a href="https://www.behance.net" target="_blank">Behance</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Justin Dykhouse. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const workToggle = document.querySelector('.work-dropdown-toggle');
+        const workMenu = document.getElementById('workDropdown');
+
+        workToggle.addEventListener('click', () => {
+            workMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            const workDropdown = document.querySelector('.work-dropdown');
+            if (!workDropdown.contains(e.target)) {
+                workMenu.classList.remove('active');
+            }
+        });
+
+        document.querySelectorAll('.work-dropdown-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                workMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

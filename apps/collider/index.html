@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collider - Interactive Sound & Visualization</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .app-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .app-back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .app-back:hover {
+            text-decoration: underline;
+        }
+
+        .app-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .app-description {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .app-launch-button {
+            display: inline-block;
+            width: 100%;
+            padding: 40px;
+            background-color: var(--accent-teal);
+            color: var(--bg-main);
+            text-align: center;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .app-launch-button:hover {
+            background-color: var(--accent-cyan);
+        }
+
+        .app-info {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .info-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .info-section p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><a href="../../index.html">JUSTIN DYKHOUSE</a></h1>
+            <div class="work-dropdown">
+                <button class="work-dropdown-toggle">Work</button>
+                <div class="work-dropdown-menu" id="workDropdown">
+                    <a href="../../index.html">Stills</a>
+                    <a href="../../pages/motion.html">Motion</a>
+                    <a href="../../pages/interactive.html">Interactive Installation</a>
+                    <a href="../../pages/apps.html" class="active">Apps</a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <a href="../../pages/showreel.html">Showreel</a>
+            <a href="../../pages/cv.html">CV</a>
+            <a href="../../pages/about.html">About</a>
+            <p class="tagline-nav">AI-based 3D / visual effects artist</p>
+        </nav>
+    </header>
+
+    <main>
+        <section class="app-content">
+            <div class="app-header">
+                <a href="../../pages/apps.html" class="app-back">← Back to Apps</a>
+                <h2 class="section-title">Collider</h2>
+                <p class="app-description">
+                    An interactive sound synthesis and generative visualization tool.
+                    Explore the intersection of audio and visual patterns through real-time interaction.
+                </p>
+            </div>
+
+            <button class="app-launch-button" onclick="launchApp()">
+                Launch Collider
+            </button>
+
+            <div class="app-info">
+                <div class="info-section">
+                    <h3>About</h3>
+                    <p>
+                        Collider is an experimental tool that lets you create and manipulate sound synthesis
+                        while visualizing the results in real-time. It's designed to explore generative audio
+                        and visual patterns through interactive play.
+                    </p>
+                </div>
+
+                <div class="info-section">
+                    <h3>Controls</h3>
+                    <p>
+                        Use your mouse or touch input to interact with the visualization.
+                        Each gesture generates unique sounds and visual patterns.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Justin Dykhouse. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function launchApp() {
+            window.location.href = 'app.html';
+        }
+
+        const workToggle = document.querySelector('.work-dropdown-toggle');
+        const workMenu = document.getElementById('workDropdown');
+
+        workToggle.addEventListener('click', () => {
+            workMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            const workDropdown = document.querySelector('.work-dropdown');
+            if (!workDropdown.contains(e.target)) {
+                workMenu.classList.remove('active');
+            }
+        });
+
+        document.querySelectorAll('.work-dropdown-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                workMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
