@@ -9,7 +9,10 @@
 <body>
     <header>
         <div class="header-content">
-            <h1><a href="index.html">JUSTIN DYKHOUSE</a></h1>
+            <div class="title-group">
+                <h1><a href="index.html">JUSTIN DYKHOUSE</a></h1>
+                <p class="tagline">AI-friendly 3D / visual effects artist</p>
+            </div>
             <div class="work-dropdown">
                 <button class="work-dropdown-toggle active">Work</button>
                 <div class="work-dropdown-menu" id="workDropdown">
@@ -24,34 +27,85 @@
             <a href="pages/showreel.html">Showreel</a>
             <a href="pages/cv.html">CV</a>
             <a href="pages/about.html">About</a>
-            <p class="tagline-nav">AI-friendly 3D / visual effects artist</p>
         </nav>
     </header>
 
     <main id="stills">
         <section class="gallery">
             <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="images/placeholder-1.jpg" alt="Still image 1">
+                <div class="gallery-item" data-lightbox="0">
+                    <img src="images/stills_01.webp" alt="Still image 1">
                 </div>
-                <div class="gallery-item">
-                    <img src="images/placeholder-2.jpg" alt="Still image 2">
+                <div class="gallery-item" data-lightbox="1">
+                    <img src="images/stills_02.webp" alt="Still image 2">
                 </div>
-                <div class="gallery-item">
-                    <img src="images/placeholder-3.jpg" alt="Still image 3">
+                <div class="gallery-item" data-lightbox="2">
+                    <img src="images/stills_03.webp" alt="Still image 3">
                 </div>
-                <div class="gallery-item">
-                    <img src="images/placeholder-4.jpg" alt="Still image 4">
+                <div class="gallery-item" data-lightbox="3">
+                    <img src="images/stills_04.webp" alt="Still image 4">
                 </div>
-                <div class="gallery-item">
-                    <img src="images/placeholder-5.jpg" alt="Still image 5">
+                <div class="gallery-item" data-lightbox="4">
+                    <img src="images/stills_05.webp" alt="Still image 5">
                 </div>
-                <div class="gallery-item">
-                    <img src="images/placeholder-6.jpg" alt="Still image 6">
+                <div class="gallery-item" data-lightbox="5">
+                    <img src="images/stills_06.webp" alt="Still image 6">
+                </div>
+                <div class="gallery-item" data-lightbox="6">
+                    <img src="images/stills_07.webp" alt="Still image 7">
+                </div>
+                <div class="gallery-item" data-lightbox="7">
+                    <img src="images/stills_08.webp" alt="Still image 8">
+                </div>
+                <div class="gallery-item" data-lightbox="8">
+                    <img src="images/stills_09.webp" alt="Still image 9">
+                </div>
+                <div class="gallery-item" data-lightbox="9">
+                    <img src="images/stills_10.webp" alt="Still image 10">
+                </div>
+                <div class="gallery-item" data-lightbox="10">
+                    <img src="images/stills_11.webp" alt="Still image 11">
+                </div>
+                <div class="gallery-item" data-lightbox="11">
+                    <img src="images/stills_12.webp" alt="Still image 12">
+                </div>
+                <div class="gallery-item" data-lightbox="12">
+                    <img src="images/stills_13.webp" alt="Still image 13">
+                </div>
+                <div class="gallery-item" data-lightbox="13">
+                    <img src="images/stills_14.webp" alt="Still image 14">
+                </div>
+                <div class="gallery-item" data-lightbox="14">
+                    <img src="images/stills_15.webp" alt="Still image 15">
+                </div>
+                <div class="gallery-item" data-lightbox="15">
+                    <img src="images/stills_16.webp" alt="Still image 16">
+                </div>
+                <div class="gallery-item" data-lightbox="16">
+                    <img src="images/stills_17.webp" alt="Still image 17">
+                </div>
+                <div class="gallery-item" data-lightbox="17">
+                    <img src="images/stills_18.webp" alt="Still image 18">
+                </div>
+                <div class="gallery-item" data-lightbox="18">
+                    <img src="images/stills_19.webp" alt="Still image 19">
+                </div>
+                <div class="gallery-item" data-lightbox="19">
+                    <img src="images/stills_20.webp" alt="Still image 20">
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <div class="lightbox-content">
+            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+            <span class="lightbox-nav lightbox-prev" onclick="prevImage()">&#10094;</span>
+            <img id="lightboxImage" src="" alt="">
+            <span class="lightbox-nav lightbox-next" onclick="nextImage()">&#10095;</span>
+        </div>
+    </div>
 
     <footer>
         <p>&copy; 2026 Justin Dykhouse. All rights reserved.</p>
@@ -79,6 +133,58 @@
             link.addEventListener('click', () => {
                 workMenu.classList.remove('active');
             });
+        });
+
+        // Lightbox functionality
+        let currentIndex = 0;
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImage = document.getElementById('lightboxImage');
+
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentIndex = index;
+                openLightbox(index);
+            });
+        });
+
+        function openLightbox(index) {
+            const img = galleryItems[index].querySelector('img');
+            lightboxImage.src = img.src;
+            lightboxImage.alt = img.alt;
+            lightboxModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % galleryItems.length;
+            openLightbox(currentIndex);
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+            openLightbox(currentIndex);
+        }
+
+        // Close lightbox when clicking on the background
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                closeLightbox();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightboxModal.classList.contains('active')) return;
+
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+            if (e.key === 'Escape') closeLightbox();
         });
     </script>
 </body>
