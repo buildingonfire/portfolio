@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hildegard — Free Akai MPC plugin</title>
+    <meta name="description" content="Hildegard, a free plugin for Akai MPC by Justin Dykhouse.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-main: #f5ede3;
+            --bg-card: #fbf6f0;
+            --text-dark: #2a2a2a;
+            --text-light: #888888;
+            --accent-teal: #2d7a7a;
+            --border-light: #e8dfd7;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 0 16px;
+        }
+
+        .wrap { max-width: 640px; margin: 0 auto; }
+
+        nav.top {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        nav.top a { color: var(--text-dark); text-decoration: none; transition: color 0.2s ease; }
+        nav.top a:hover, nav.top a:focus-visible { color: var(--accent-teal); }
+
+        header.hero { padding: 56px 0 40px; text-align: center; }
+
+        h1 { font-size: 40px; font-weight: 700; letter-spacing: 1px; }
+
+        .hype { margin-top: 10px; color: var(--text-dark); font-size: 17px; }
+
+        .draft {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 8px;
+            border: 1px dashed var(--text-light);
+            border-radius: 4px;
+            color: var(--text-light);
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            vertical-align: middle;
+        }
+
+        .placeholder { color: var(--text-light); font-style: italic; }
+
+        section { padding: 36px 0; border-top: 1px solid var(--border-light); }
+
+        h2 { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 14px; }
+        h3 { font-size: 16px; font-weight: 600; margin: 20px 0 6px; }
+
+        ol { padding-left: 22px; }
+        ol li { margin-bottom: 8px; }
+
+        .btn {
+            display: block;
+            padding: 16px 20px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background: var(--bg-card);
+            color: var(--text-dark);
+            text-align: center;
+            text-decoration: none;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn:hover, .btn:focus-visible {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+            transform: translateY(-1px);
+            outline: none;
+        }
+
+        .btn small { display: block; color: var(--text-light); font-size: 12px; }
+
+        .btn[aria-disabled="true"] { border-style: dashed; cursor: default; }
+        .btn[aria-disabled="true"]:hover { border-color: var(--border-light); color: var(--text-dark); transform: none; }
+
+        footer {
+            padding: 40px 0 56px;
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        footer a { color: var(--text-light); }
+        footer a:hover { color: var(--accent-teal); }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 32px; }
+            header.hero { padding: 40px 0 32px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav class="top" aria-label="Site">
+            <a href="../">&larr; Back to linktree</a>
+            <a href="../portfolio/">Portfolio</a>
+        </nav>
+
+        <header class="hero">
+            <h1>Hildegard</h1>
+            <!-- TODO(Justin): replace with final hype line -->
+            <p class="hype placeholder">Placeholder copy: a free plugin for Akai MPC. Final description coming soon.</p>
+        </header>
+
+        <section id="download">
+            <h2>Download</h2>
+            <!-- TODO(Justin): add the download URL. Do not publish the file until approved. -->
+            <a class="btn" href="#download" aria-disabled="true">
+                Download Hildegard
+                <small>Link coming soon</small>
+            </a>
+        </section>
+
+        <section id="install">
+            <h2>Install <span class="draft">Draft</span></h2>
+            <!-- TODO(Justin): replace with final install steps -->
+            <ol class="placeholder">
+                <li>Placeholder step: download the plugin.</li>
+                <li>Placeholder step: copy it to your MPC.</li>
+                <li>Placeholder step: load it on a track.</li>
+            </ol>
+        </section>
+
+        <section id="manual">
+            <h2>Manual <span class="draft">Draft</span></h2>
+            <!-- TODO(Justin): manual content -->
+            <h3>Overview</h3>
+            <p class="placeholder">Coming soon.</p>
+            <h3>Controls</h3>
+            <p class="placeholder">Coming soon.</p>
+            <h3>Tips</h3>
+            <p class="placeholder">Coming soon.</p>
+        </section>
+
+        <section id="open-mpc">
+            <h2>Open MPC</h2>
+            <!-- TODO(Justin): confirm the Open MPC listing URL before adding it -->
+            <a class="btn" href="#open-mpc" aria-disabled="true">
+                View on Open MPC
+                <small>Link coming soon</small>
+            </a>
+        </section>
+
+        <footer>
+            <p><a href="../">justindykhouse.com</a></p>
+            <p>&copy; 2026 Justin Dykhouse</p>
+        </footer>
+    </div>
+</body>
+</html>
