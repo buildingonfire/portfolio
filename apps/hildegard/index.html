@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hildegard for MPC</title>
+<meta name="description" content="Hildegard is a free, open-source plugin for Akai MPC standalone: one recording, four tape-style playheads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#17171a);--ink:light-dark(#17171a,#f3efe8);--soft:light-dark(#5a554c,#b3aea5);--line:light-dark(#e4dccd,#34343a);--k:#17171a;--p1:#ef9f27;--p2:#fac775;--p3:#7fb33a;--p4:#4a9be8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Titillium Web","Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:900}h3{font-size:24px;line-height:1.2;font-weight:700}
+a{color:inherit;text-underline-offset:3px}img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--p1);color:var(--k);padding-top:20px;padding-bottom:0}
+.hero nav{display:flex;gap:clamp(12px,3vw,24px);font-weight:600;margin-bottom:clamp(28px,5vw,60px)}
+.hero nav a{text-decoration:none;padding:10px 0}.hero nav a:first-child{margin-right:auto}
+h1{font-size:clamp(58px,14vw,168px);line-height:.86;font-weight:900;letter-spacing:-.035em;margin-left:-.04em}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-top:28px}
+.top .big{font-size:clamp(24px,3.2vw,36px);line-height:1.15;font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--k);color:#fff;font-weight:700;text-decoration:none}
+.btn.alt{background:none;color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
+.rig{background:var(--k);color:#f3efe8;border-radius:14px 14px 0 0;padding:clamp(14px,2.4vw,28px);padding-bottom:22px;margin-top:clamp(28px,4vw,52px)}
+.rig svg{width:100%;height:auto;display:block}
+.heads{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.heads button{font:600 15px/1.25 inherit;font-family:inherit;min-height:58px;border:0;border-radius:8px;padding:8px 10px;color:var(--k);background:var(--c);cursor:pointer;text-align:left}
+.heads button span{display:block;font-weight:400}
+.heads button[aria-pressed=false]{background:#3a3a40;color:#cfcbc4}
+.heads #wild{background:#f3efe8;text-align:center;font-weight:700}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.heads{grid-template-columns:repeat(2,minmax(0,1fr))}.heads #wild{grid-column:1/-1;min-height:48px}}
+</style>
+<header class="hero band"><div class="in">
+<nav aria-label="Page"><a href="#top">Building on Fire</a><a href="#download">Download</a><a href="#manual">Manual</a><a href="https://github.com/buildingonfire/hildegard">GitHub</a></nav>
+<h1 id="top">Hildegard</h1>
+<div class="top">
+<p class="big">Catch one sound. Play it back from four places at once. End up somewhere you didn't expect.</p>
+<div><p>Hildegard is a free, open-source effect for Akai MPC standalone. Four tape-style playheads share one recording, each with its own speed, direction, loop and tone. Layer them, record the result back in, and do it again.</p>
+<p class="cta"><a class="btn" href="#download">Get Hildegard</a><a class="btn alt" href="#manual">Read the manual</a></p></div>
+</div>
+<div class="rig">
+<svg id="wave" viewBox="0 0 1040 236" role="img" aria-label="A waveform with four coloured playheads moving through it, each inside its own loop"></svg>
+<div class="heads" id="heads"></div>
+</div>
+</div></header>
+
+<style>
+.get{background:var(--p4);color:#0c1420}
+.get .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 64px}
+.get .btn{margin-top:22px;font-size:19px;min-height:58px;background:#0c1420}
+.get .in>div>p{margin-top:16px}
+.get ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.get li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);padding:16px 0;border-top:2px solid #0c1420}
+.get li:last-child{border-bottom:2px solid #0c1420}
+.get li::before{content:counter(s);font-size:36px;line-height:1;font-weight:900}
+.get code{font:600 .95em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:820px){.get .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="get band" id="download"><div class="in">
+<div><h2>Download and install</h2>
+<p>You need a standalone MPC running <b>MPC OS 3.10.1 or later</b>.</p>
+<a class="btn" href="https://github.com/buildingonfire/hildegard/releases/download/v1.0.1/Hildegard-1.0.1-mpc-sdk.zip">Download 1.0.1 (.zip)</a>
+<p><a href="https://github.com/buildingonfire/hildegard/releases">All versions and release notes</a></p>
+<p>Tested on an MPC Live III. The zip also has a 32-bit build for older MPCs and the Force, but nobody has tried it on one yet. If you do, <a href="https://github.com/buildingonfire/hildegard/issues">tell me how it goes</a>.</p></div>
+<ol>
+<li><div>On the MPC, open <b>Preferences</b>, then <b>Enhancements (Beta)</b>. Turn on <b>Enable Enhancements</b> and <b>External Plugin Support</b>.</div></li>
+<li><div>Unzip the download on your computer. Inside is one folder: <code>Building on Fire - VST - Hildegard</code></div></li>
+<li><div>Copy that folder into a folder named <code>VST2 Plugins</code> at the top level of one of the MPC's drives. Make the folder if it isn't there. The internal drive is the safest choice.</div></li>
+<li><div>Restart the MPC. Add Hildegard as an insert effect on a track; she's under <b>External Plugins</b>.</div></li>
+</ol>
+</div></section>
+
+<style>
+.man .in>h2+p{margin-top:14px;max-width:62ch}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:34px 0 20px;padding:0;list-style:none}
+.quick li{border-top:8px solid var(--c);padding-top:12px}.quick b{display:block;font-size:21px;line-height:1.2;margin-bottom:4px}
+.pg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 48px;padding:40px 0;border-top:1px solid var(--line);align-items:start}
+.pg img{border-radius:10px;width:100%}
+dl{margin:16px 0 0}dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}figure{margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;padding-top:40px;border-top:1px solid var(--line)}
+.two ul{margin:14px 0 0;padding-left:20px}.two li{margin-bottom:9px}
+@media(max-width:820px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.pg,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){dl div{grid-template-columns:92px minmax(0,1fr)}}
+</style>
+<main class="man band" id="manual"><div class="in">
+<h2>A short manual</h2>
+<p>Hildegard has three pages, on the MPC's first three function keys. The waveform along the top is always there, with a coloured line for each playhead's loop and a lit bar where each one is playing.</p>
+<ol class="quick">
+<li style="--c:var(--p1)"><b>Record something</b>Press Play on the MPC, tap Record, then tap it again. It starts looping straight away.</li>
+<li style="--c:var(--p2)"><b>Wake the others</b>Only playhead 1 starts out active. Tap a playhead's name to bring it in or mute it.</li>
+<li style="--c:var(--p3)"><b>Move things</b>Change where each loop starts, how long it is, which way it runs and how fast.</li>
+<li style="--c:var(--p4)"><b>Go again</b>Tap Resample to record what you hear, and build on top of that.</li>
+</ol>
+
+<section class="pg"><figure><img src="images/record.png" width="1280" height="640" alt="Record page: Record, Resample and Save buttons, Dry/Wet, and Playback Speed Ratios" loading="lazy"></figure>
+<div><h3>Record</h3><dl>
+<div><dt>Record</dt><dd>Captures the track, up to 30 seconds. The old loop keeps playing until the new one is ready.</dd></div>
+<div><dt>Resample</dt><dd>Captures the track and the loops together, at the Dry/Wet mix. It evens out the level so repeated passes don't fade away.</dd></div>
+<div><dt>Save</dt><dd>Writes what you hear, one loop's worth, as a 24-bit WAV in <b>Hildegard Loops</b> at the top level of the drive she's installed on.</dd></div>
+<div><dt>Dry/Wet</dt><dd>Balances the original track against the loops.</dd></div>
+<div><dt>Speed ratios</dt><dd><b>Octaves</b> snaps speeds to octaves. <b>Ratios</b> adds fifths. <b>Smooth</b> doesn't snap at all.</dd></div>
+</dl></div></section>
+
+<section class="pg"><figure><img src="images/loop.png" width="1280" height="640" alt="Loop page: Start, Length, Mode and Speed for each of the four playheads" loading="lazy"><figcaption>Captured on an MPC Live III</figcaption></figure>
+<div><h3>Loop</h3><dl>
+<div><dt>Start</dt><dd>Where the loop begins in the recording.</dd></div>
+<div><dt>Length</dt><dd>How much of the recording it covers. A loop that runs off the end carries on from the beginning.</dd></div>
+<div><dt>Mode</dt><dd>Forward, reverse, or ping-pong (back and forth).</dd></div>
+<div><dt>Speed</dt><dd>0 to 4 times normal. Pitch follows speed, like tape. At 0 the playhead holds still and goes silent.</dd></div>
+</dl></div></section>
+
+<section class="pg"><figure><img src="images/mix.png" width="1280" height="640" alt="Mix page: Tone, Pan and Volume for each of the four playheads" loading="lazy"></figure>
+<div><h3>Mix</h3><dl>
+<div><dt>Tone</dt><dd>A DJ-style filter. Left takes away the highs, right takes away the lows, centre leaves it alone.</dd></div>
+<div><dt>Pan</dt><dd>Spread the playheads across the stereo field.</dd></div>
+<div><dt>Volume</dt><dd>The level of each playhead.</dd></div>
+</dl></div></section>
+
+<div class="two">
+<section><h3>Presets</h3><ul>
+<li><b>Init:</b> back to a clean start</li>
+<li><b>Octave Stack:</b> normal, an octave down and an octave up</li>
+<li><b>Reverse Swell:</b> three playheads, all backwards</li>
+<li><b>Half-Time:</b> one slow playhead, fully wet</li>
+<li><b>Stutter Grid:</b> four short loops spread across the recording</li>
+<li><b>Ping-Pong Tape:</b> three playheads bouncing back and forth</li>
+<li><b>Tape Chorus:</b> a slight detune. Set speed ratios to Smooth or you won't hear it</li>
+</ul><p style="margin-top:12px">Presets only move the controls. Your recording stays put.</p></section>
+<section><h3>Good to know</h3><ul>
+<li>The playheads run while the MPC plays and stop when it stops.</li>
+<li>Loops aren't locked to tempo. Hildegard was made for drones and layers first, and a little drift is part of the sound.</li>
+<li>Saving your MPC project saves the recording with it.</li>
+<li>On the Loop and Mix pages, each column of Q-Links controls one playhead.</li>
+<li>Try her on everything, even dull sounds. The good ones come from surprising places.</li>
+<li>If any external plugin crashes, it can take the MPC down with it, so save your project often.</li>
+</ul></section>
+</div>
+</div></main>
+
+<style>
+.end{background:var(--p3);color:var(--k)}
+.end .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.end .big{font-size:clamp(22px,3vw,32px);line-height:1.2;font-weight:700}
+@media(max-width:820px){.end .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="end band"><div class="in">
+<p class="big">Named after <a href="https://en.wikipedia.org/wiki/Hildegard_of_Bingen">Hildegard von Bingen</a>, the 12th-century abbess and composer.</p>
+<div><p>Made by <a href="https://buildingonfire.bandcamp.com/">Building on Fire</a>. Free and open source under the MIT licence. <a href="https://github.com/buildingonfire/hildegard">Source on GitHub</a>.</p>
+<p style="margin-top:10px;font-size:14px">An independent project, not affiliated with or endorsed by Akai Professional or inMusic.</p></div>
+</div></footer>
+
+<script>
+{
+const N=104,W=1040,svg=document.getElementById('wave'),box=document.getElementById('heads');
+const C=['#ef9f27','#fac775','#7fb33a','#4a9be8'],NAMES=['forward','reverse','ping-pong'];
+const H=[{s:.06,l:.5,v:.5,m:0,on:1},{s:.55,l:.3,v:.25,m:2,on:1},{s:.78,l:.36,v:1,m:1,on:1},{s:.3,l:.16,v:2,m:0,on:1}].map(h=>({...h,p:Math.random(),d:1}));
+const amp=i=>{const t=i/N,e=k=>{const u=(t*7+k)%1;return Math.exp(-u*2.3)*(1-Math.exp(-u*16))};return Math.min(1,.12+.95*e(0)*(.55+.45*Math.sin(i*1.7)**2)+.35*e(.45)+.1*Math.abs(Math.sin(i*2.9)))};
+const A=Array.from({length:N},(_,i)=>amp(i)),cx=i=>i*W/N;
+svg.innerHTML=A.map((a,i)=>`<rect x="${cx(i)+1}" y="${92-a*86}" width="7.4" height="${a*172}" rx="1" fill="#6b6b73"/>`).join('')+H.map((h,k)=>`<g id="g${k}"></g>`).join('');
+const bars=[...svg.querySelectorAll(':scope>rect')],G=H.map((h,k)=>document.getElementById('g'+k));
+const spd=v=>v===.67?'2/3':v===.5?'1/2':v===.25?'1/4':v===1.5?'3/2':v;
+box.innerHTML=H.map((h,k)=>`<button type="button" id="b${k}" style="--c:${C[k]}"></button>`).join('')+'<button type="button" id="wild">Go wild</button>';
+function draw(){H.forEach((h,k)=>{const y=194+k*11,seg=(a,b)=>`<rect x="${a*W}" y="${y}" width="${(b-a)*W}" height="5" fill="${C[k]}"/>`,e=h.s+h.l;
+ G[k].innerHTML=e>1?seg(h.s,1)+seg(0,e-1):seg(h.s,e);G[k].style.opacity=h.on?1:.28;
+ const b=document.getElementById('b'+k);b.setAttribute('aria-pressed',!!h.on);b.innerHTML=`Playhead ${k+1}<span>${h.on?spd(h.v)+'x '+NAMES[h.m]:'muted'}</span>`})}
+let last=0;const still=matchMedia('(prefers-reduced-motion:reduce)');
+function light(){const f=Array(N).fill('#6b6b73');H.forEach((h,k)=>{if(h.on)f[Math.floor(((h.s+h.p*h.l)%1)*N)]=C[k]});bars.forEach((b,i)=>{if(b.f!==f[i])b.setAttribute('fill',b.f=f[i])})}
+function tick(t){const dt=Math.min(.1,(t-last)/1000);last=t;
+ if(!still.matches)for(const h of H){const q=dt*h.v*.13/h.l;if(h.m===2){h.p+=q*h.d;if(h.p>=1){h.p=.999;h.d=-1}if(h.p<0){h.p=0;h.d=1}}else h.p=(h.p+(h.m?-q:q)+1)%1}
+ light();requestAnimationFrame(tick)}
+H.forEach((h,k)=>document.getElementById('b'+k).addEventListener('click',()=>{h.on=!h.on;draw()}));
+document.getElementById('wild').addEventListener('click',()=>{const r=a=>a[Math.floor(Math.random()*a.length)];for(const h of H)Object.assign(h,{s:Math.random()*.95,l:r([.05,.09,.16,.3,.5]),v:r([.25,.5,.67,1,1.5,2,3,4]),m:r([0,1,2]),p:Math.random(),on:1});draw()});
+draw();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
